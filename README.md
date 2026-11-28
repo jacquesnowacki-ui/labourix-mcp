@@ -21,13 +21,18 @@ Claude / ChatGPT ──MCP + OAuth 2.1──▶ mcp.labourix.com ──Bearer (u
 
 Requires the API-side changes in [docs/API_CHANGES.md](docs/API_CHANGES.md).
 
-## Tools (v0.1, read-only)
+## Tools
 
 `get_account`, `list_projects`, `get_project`, `get_project_workflow`, `get_planning_summary`,
 `list_open_issues`, `list_work_sessions`, `check_limosa_compliance`, `prepare_limosa_declaration`,
-`list_invoices`, `list_housing`, `list_contract_reviews`, `list_camera_scans`, `get_weather_forecast`.
+`list_invoices`, `list_housing`, `list_contract_reviews`, `list_camera_scans`, `list_organizations`,
+`list_members`, `list_sites`, `list_teams`, `get_weather_forecast` (by projectId or lat/lng).
 
-All carry `readOnlyHint`. Responses are capped (50 items / 60k chars) and fields such as passport,
+Write tools (preview first; nothing changes without `confirm=true`): `create_project` (with first site,
+address geocoded by the API, `requestId` for idempotent retries), `update_project`, `update_site`, `assign_crew`.
+Input checks: end date ≥ start date, postal code per country, amounts > 0 — the API enforces the same.
+
+Read tools carry `readOnlyHint`. Responses are capped (50 items / 60k chars) and fields such as passport,
 national number, IBAN, birth date and tokens are stripped before they reach the chat.
 `prepare_limosa_declaration` never files on limosa.be.
 
@@ -44,8 +49,8 @@ or use MCP Inspector (`npx @modelcontextprotocol/inspector`).
 
 ## Before directory submission
 
-- [ ] Move `src/store.ts` from memory to Postgres (a restart currently signs everyone out)
-- [ ] Write tools with explicit confirmation (`confirm=true`) and `destructiveHint` where relevant
+- [ ] Move `src/store.ts` and the create_project idempotency cache from memory to Postgres
+- [ ] Next write tools: create_quote, create_invoice, create_worker
 - [ ] Entitlement: plan without AI connector → API answers 402, tool shows upgrade link
 - [ ] Rate limiting per grant, structured audit log (no payloads)
 - [ ] Widgets (compliance, planning, handover) via MCP Apps / Apps SDK

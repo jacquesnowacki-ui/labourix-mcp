@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { api, LabourixError, Query } from "./labourix.js";
+import { registerWriteTools } from "./writeTools.js";
 
 /** Fields that never leave Labourix through a chat client (GDPR data minimisation). */
 const REDACTED_KEY = /(passport|nationalnumber|national_number|rijksregister|pesel|ssn|insz|iban|bic|password|secret|token|birth|dateofbirth|dob)/i;
@@ -21,13 +22,13 @@ function minimise(value: unknown, depth = 0): unknown {
   return value;
 }
 
-function asResult(data: unknown) {
+export function asResult(data: unknown) {
   let text = JSON.stringify(minimise(data), null, 1);
   if (text.length > MAX_CHARS) text = `${text.slice(0, MAX_CHARS)}\n… truncated — narrow the request`;
   return { content: [{ type: "text" as const, text }] };
 }
 
-function asError(e: unknown) {
+export function asError(e: unknown) {
   const message = e instanceof LabourixError
     ? (e.status === 401 ? "Labourix session ended. Reconnect Labourix in the connector settings."
       : e.status === 403 ? `No access in Labourix: ${e.message}`
@@ -145,12 +146,32 @@ const READ_TOOLS: ToolDef[] = [
     path: () => "/cameras/scans",
   },
   {
-    name: "get_weather_forecast",
-    title: "Site weather",
-    description: "Weather forecast for a site location (lat/lng from the project), for planning concrete or masonry work.",
-    input: { lat: z.number(), lng: z.number(), days: z.number().int().min(1).max(14).default(7) },
-    path: () => "/weather/forecast",
-    query: (a) => ({ lat: a.lat, lng: a.lng, days: a.days }),
+    name: "list_organizations",
+    title: "Companies, clients and subcontractors",
+    description: "The user's own company plus its clients and subcontractors (ids needed for create_project and list_members).",
+    input: {},
+    path: () => "/organizations",
+  },
+  {
+    name: "list_members",
+    title: "People in a company",
+    description: "Members (workers, staff) of one organization, with their user ids for assign_crew.",
+    input: { orgId: uuid },
+    path: (a) => `/organizations/${a.orgId}/members`,
+  },
+  {
+    name: "list_sites",
+    title: "Project sites",
+    description: "Sites (werven) of a project: address, coordinates, geofence and locationMissing.",
+    input: { projectId: uuid },
+    path: (a) => `/projects/${a.projectId}/sites`,
+  },
+  {
+    name: "list_teams",
+    title: "Project crews",
+    description: "Crews (ploegen) assigned to a project. Use list_members on a team via assign_crew results for its people.",
+    input: { projectId: uuid },
+    path: (a) => `/projects/${a.projectId}/teams`,
   },
 ];
 
@@ -161,7 +182,8 @@ export function buildServer(grantId: string): McpServer {
       instructions:
         "Labourix: construction operations and Belgian posted-worker compliance (LIMOSA/A1). " +
         "All data belongs to the user's own company; never guess IDs — list first. " +
-        "prepare_limosa_declaration prepares data only; filing on limosa.be stays outside the chat.",
+        "prepare_limosa_declaration prepares data only; filing on limosa.be stays outside the chat. " +
+        "Tools that change data first return a preview: show it to the user and call again with confirm=true only after they agree.",
     },
   );
   for (const t of READ_TOOLS) {
@@ -174,5 +196,6 @@ export function buildServer(grantId: string): McpServer {
       },
     );
   }
+  registerWriteTools(server, grantId);
   return server;
 }
