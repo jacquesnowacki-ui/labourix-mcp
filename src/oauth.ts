@@ -16,8 +16,23 @@ import { store } from "./store.js";
 const TEN_MIN = 10 * 60 * 1000;
 
 function redirectAllowed(uri: string): boolean {
-  try { new URL(uri); } catch { return false; }
-  return config.allowedRedirectPrefixes.some((p) => uri === p || uri.startsWith(p.endsWith("/") ? p : `${p}/`) || uri.startsWith(`${p}:`));
+  let u: URL;
+  try { u = new URL(uri); } catch { return false; }
+  if (u.username || u.password || u.hash) return false;
+  const local = u.protocol === "http:" && (u.hostname === "localhost" || u.hostname === "127.0.0.1");
+  if (local) return config.allowLocalhostRedirects;
+  return u.protocol === "https:" && config.allowedRedirectPrefixes.some((p) => uri === p || uri.startsWith(p.endsWith("/") ? p : `${p}/`));
+}
+
+/** Small fixed-window limiter per IP for the OAuth endpoints (abuse protection, not accounting). */
+const hits = new Map<string, { n: number; reset: number }>();
+function limited(req: Request, bucket: string, max: number): boolean {
+  const key = `${bucket}:${req.ip}`;
+  const now = Date.now();
+  const h = hits.get(key);
+  if (!h || h.reset < now) { hits.set(key, { n: 1, reset: now + 60_000 }); if (hits.size > 10_000) hits.clear(); return false; }
+  h.n += 1;
+  return h.n > max;
 }
 
 function oauthError(res: Response, status: number, error: string, description?: string) {
@@ -61,7 +76,9 @@ export function oauthRouter(): Router {
     res.json(protectedResourceMetadata()));
 
   // Dynamic client registration (RFC 7591), public clients only.
-  r.post("/oauth/register", (req: Request, res: Response) => {
+  r.post("/oauth/register", async (req: Request, res: Response) => {
+    if (limited(req, "register", 10)) return oauthError(res, 429, "slow_down");
+    if ((await store.countClients()) > 50_000) return oauthError(res, 503, "temporarily_unavailable");
     const uris: unknown = req.body?.redirect_uris;
     if (!Array.isArray(uris) || uris.length === 0 || !uris.every((u) => typeof u === "string" && redirectAllowed(u)))
       return oauthError(res, 400, "invalid_redirect_uri", "Redirect URI not allowed for Labourix");
@@ -71,7 +88,7 @@ export function oauthRouter(): Router {
       redirectUris: uris as string[],
       createdAt: Date.now(),
     };
-    store.clients.set(client.clientId, client);
+    await store.putClient(client);
     res.status(201).json({
       client_id: client.clientId,
       client_name: client.clientName,
@@ -86,7 +103,8 @@ export function oauthRouter(): Router {
   // Step 1: MCP client → us → Labourix browser login.
   r.get("/oauth/authorize", async (req: Request, res: Response) => {
     const q = req.query as Record<string, string | undefined>;
-    const client = q.client_id ? store.clients.get(q.client_id) : undefined;
+    if (limited(req, "authorize", 30)) return oauthError(res, 429, "slow_down");
+    const client = q.client_id ? await store.getClient(q.client_id) : undefined;
     if (!client || !q.redirect_uri || !client.redirectUris.includes(q.redirect_uri))
       return oauthError(res, 400, "invalid_request", "Unknown client or redirect_uri");
     const back = new URL(q.redirect_uri);
@@ -103,14 +121,13 @@ export function oauthRouter(): Router {
 
     const labourixState = random256();
     const labourixVerifier = random256();
-    store.pending.set(labourixState, {
+    await store.putPending(labourixState, {
       clientId: client.clientId,
       redirectUri: q.redirect_uri,
       clientState: q.state,
       clientCodeChallenge: q.code_challenge,
       labourixVerifier,
-      expiresAt: Date.now() + TEN_MIN,
-    });
+    }, TEN_MIN);
     const login = new URL(endpoint);
     login.searchParams.set("response_type", "code");
     login.searchParams.set("client_id", config.labourixClientId);
@@ -125,7 +142,7 @@ export function oauthRouter(): Router {
   // Step 2: Labourix → us, with a Labourix code. Exchange it and hand the MCP client our own code.
   r.get("/oauth/callback", async (req: Request, res: Response) => {
     const { code, state, error } = req.query as Record<string, string | undefined>;
-    const pending = state ? store.pending.take(state) : undefined;
+    const pending = state ? await store.takePending(state) : undefined;
     if (!pending) return res.status(400).send("Login expired. Start the Labourix connection again from Claude or ChatGPT.");
     const back = new URL(pending.redirectUri);
     if (pending.clientState) back.searchParams.set("state", pending.clientState);
@@ -133,15 +150,14 @@ export function oauthRouter(): Router {
     try {
       const tokens = await exchangeCode(code, pending.labourixVerifier);
       const grantId = randomUUID();
-      store.grants.set(grantId, grantFromTokens(grantId, pending.clientId, tokens));
+      await store.putGrant(grantFromTokens(grantId, pending.clientId, tokens));
       const ourCode = random256();
-      store.codes.set(sha256(ourCode), {
+      await store.putCode(sha256(ourCode), {
         grantId,
         clientId: pending.clientId,
         redirectUri: pending.redirectUri,
         codeChallenge: pending.clientCodeChallenge,
-        expiresAt: Date.now() + 60_000,
-      });
+      }, 60_000);
       back.searchParams.set("code", ourCode);
     } catch {
       back.searchParams.set("error", "server_error");
@@ -149,44 +165,44 @@ export function oauthRouter(): Router {
     res.redirect(back.toString());
   });
 
-  function issueTokens(grantId: string, clientId: string) {
+  async function issueTokens(grantId: string, clientId: string) {
     const access = random256();
     const refresh = random256();
-    const now = Date.now();
-    store.accessTokens.set(sha256(access), { grantId, clientId, expiresAt: now + config.accessTokenTtlSeconds * 1000 });
-    store.refreshTokens.set(sha256(refresh), { grantId, clientId, expiresAt: now + config.refreshTokenTtlSeconds * 1000 });
+    await store.putAccess(sha256(access), { grantId, clientId }, config.accessTokenTtlSeconds * 1000);
+    await store.putRefresh(sha256(refresh), { grantId, clientId }, config.refreshTokenTtlSeconds * 1000);
     return { access_token: access, token_type: "Bearer", expires_in: config.accessTokenTtlSeconds, refresh_token: refresh, scope: "labourix" };
   }
 
-  r.post("/oauth/token", (req: Request, res: Response) => {
+  r.post("/oauth/token", async (req: Request, res: Response) => {
+    if (limited(req, "token", 60)) return oauthError(res, 429, "slow_down");
     const b = req.body as Record<string, string | undefined>;
     res.setHeader("cache-control", "no-store");
     if (b.grant_type === "authorization_code") {
-      const issued = b.code ? store.codes.take(sha256(b.code)) : undefined;
+      const issued = b.code ? await store.takeCode(sha256(b.code)) : undefined;
       if (!issued || issued.clientId !== b.client_id || issued.redirectUri !== b.redirect_uri)
         return oauthError(res, 400, "invalid_grant");
       if (!b.code_verifier || !verifyPkce(b.code_verifier, issued.codeChallenge))
         return oauthError(res, 400, "invalid_grant", "PKCE verification failed");
-      if (!store.grants.has(issued.grantId)) return oauthError(res, 400, "invalid_grant");
-      return res.json(issueTokens(issued.grantId, issued.clientId));
+      if (!(await store.getGrant(issued.grantId))) return oauthError(res, 400, "invalid_grant");
+      return res.json(await issueTokens(issued.grantId, issued.clientId));
     }
     if (b.grant_type === "refresh_token") {
       // Rotating: the presented refresh token is consumed.
-      const issued = b.refresh_token ? store.refreshTokens.take(sha256(b.refresh_token)) : undefined;
-      if (!issued || issued.clientId !== b.client_id || !store.grants.has(issued.grantId))
+      const issued = b.refresh_token ? await store.takeRefresh(sha256(b.refresh_token)) : undefined;
+      if (!issued || (b.client_id && issued.clientId !== b.client_id) || !(await store.getGrant(issued.grantId)))
         return oauthError(res, 400, "invalid_grant");
-      return res.json(issueTokens(issued.grantId, issued.clientId));
+      return res.json(await issueTokens(issued.grantId, issued.clientId));
     }
     return oauthError(res, 400, "unsupported_grant_type");
   });
 
   r.post("/oauth/revoke", async (req: Request, res: Response) => {
     const token = (req.body?.token as string | undefined) ?? "";
-    const hit = store.refreshTokens.get(sha256(token)) ?? store.accessTokens.get(sha256(token));
+    const hit = (await store.getRefresh(sha256(token))) ?? (await store.getAccess(sha256(token)));
     if (hit) {
-      const grant = store.grants.get(hit.grantId);
+      const grant = await store.getGrant(hit.grantId);
       if (grant) await revokeAtLabourix(grant);
-      store.revokeGrant(hit.grantId);
+      await store.revokeGrant(hit.grantId);
     }
     res.status(200).end();
   });
@@ -195,11 +211,11 @@ export function oauthRouter(): Router {
 }
 
 /** Bearer check for /mcp. Returns the grant id, or answers 401 with the discovery hint. */
-export function authenticate(req: Request, res: Response): string | undefined {
+export async function authenticate(req: Request, res: Response): Promise<string | undefined> {
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
-  const issued = token ? store.accessTokens.get(sha256(token)) : undefined;
-  if (!issued || !store.grants.has(issued.grantId)) {
+  const issued = token ? await store.getAccess(sha256(token)) : undefined;
+  if (!issued || !(await store.getGrant(issued.grantId))) {
     res.setHeader("WWW-Authenticate",
       `Bearer resource_metadata="${config.publicUrl}/.well-known/oauth-protected-resource/mcp"`);
     res.status(401).json({ error: "invalid_token" });

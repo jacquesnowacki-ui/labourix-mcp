@@ -13,8 +13,18 @@ export class LabourixError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
+const TIMEOUT_MS = 20_000;
+
+async function fetchWithTimeout(url: string | URL, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch {
+    throw new LabourixError(503, "Labourix did not answer in time");
+  }
+}
+
 async function postForm(path: string, form: Record<string, string>): Promise<LabourixTokenResponse> {
-  const res = await fetch(`${config.apiUrl}${path}`, {
+  const res = await fetchWithTimeout(`${config.apiUrl}${path}`, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
     body: new URLSearchParams(form),
@@ -25,7 +35,7 @@ async function postForm(path: string, form: Record<string, string>): Promise<Lab
 
 /** Browser authorization endpoint published by Labourix for our registered client. */
 export async function authorizationEndpoint(): Promise<string> {
-  const res = await fetch(`${config.apiUrl}/desktop/v1/auth/configuration?client_id=${encodeURIComponent(config.labourixClientId)}`);
+  const res = await fetchWithTimeout(`${config.apiUrl}/desktop/v1/auth/configuration?client_id=${encodeURIComponent(config.labourixClientId)}`, {});
   if (!res.ok) throw new LabourixError(res.status, "Labourix remote connector is not enabled");
   const body = (await res.json()) as { authorizationEndpoint: string };
   return body.authorizationEndpoint;
@@ -45,7 +55,7 @@ export function grantFromTokens(grantId: string, clientId: string, t: LabourixTo
   return {
     grantId,
     clientId,
-    labourixAccessToken: t.accessToken,
+    labourixAccessTokenSealed: encrypt(t.accessToken),
     labourixAccessExpiresAt: Date.parse(t.expiresAt),
     labourixRefreshTokenSealed: encrypt(t.refreshToken),
   };
@@ -66,12 +76,17 @@ async function freshGrant(grant: Grant): Promise<Grant> {
         client_id: config.labourixClientId,
       });
       const next = grantFromTokens(grant.grantId, grant.clientId, t);
-      store.grants.set(grant.grantId, next);
+      await store.putGrant(next);
       return next;
     } catch (e) {
-      // Reused/revoked family or deactivated account: drop the whole grant (fail closed).
-      store.revokeGrant(grant.grantId);
-      throw new LabourixError(401, "Labourix session ended — reconnect Labourix");
+      const status = e instanceof LabourixError ? e.status : 503;
+      // Only a rejected refresh (reused/revoked family, deactivated account) ends the grant.
+      // Network errors and Labourix outages keep it, so users are not signed out by a blip.
+      if (status === 400 || status === 401 || status === 403) {
+        await store.revokeGrant(grant.grantId);
+        throw new LabourixError(401, "Labourix session ended — reconnect Labourix");
+      }
+      throw new LabourixError(503, "Labourix is unreachable right now");
     } finally {
       refreshing.delete(grant.grantId);
     }
@@ -81,7 +96,7 @@ async function freshGrant(grant: Grant): Promise<Grant> {
 }
 
 export async function revokeAtLabourix(grant: Grant) {
-  await fetch(`${config.apiUrl}/desktop/v1/auth/revoke`, {
+  await fetchWithTimeout(`${config.apiUrl}/desktop/v1/auth/revoke`, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ refresh_token: decrypt(grant.labourixRefreshTokenSealed), client_id: config.labourixClientId }),
@@ -90,17 +105,25 @@ export async function revokeAtLabourix(grant: Grant) {
 
 export type Query = Record<string, string | number | boolean | undefined>;
 
+/** Rejects path tricks (traversal, encoded separators) before anything is sent. */
+export function safePath(path: string): boolean {
+  if (!path.startsWith("/") || path.startsWith("//")) return false;
+  if (/[\\?#\s]|%2e|%2f|%5c/i.test(path)) return false;
+  return !path.split("/").some((seg) => seg === "." || seg === "..");
+}
+
 /** Calls the Labourix API as the connected user. All authorization stays server-side (AccessGuard). */
 export async function api(grantId: string, method: string, path: string, query?: Query, body?: unknown): Promise<unknown> {
-  const stored = store.grants.get(grantId);
+  if (!safePath(path)) throw new LabourixError(400, "Invalid path");
+  const stored = await store.getGrant(grantId);
   if (!stored) throw new LabourixError(401, "Labourix session ended — reconnect Labourix");
   const grant = await freshGrant(stored);
   const url = new URL(`${config.apiUrl}${path}`);
   for (const [k, v] of Object.entries(query ?? {})) if (v !== undefined && v !== "") url.searchParams.set(k, String(v));
-  const res = await fetch(url, {
+  const res = await fetchWithTimeout(url, {
     method,
     headers: {
-      authorization: `Bearer ${grant.labourixAccessToken}`,
+      authorization: `Bearer ${decrypt(grant.labourixAccessTokenSealed)}`,
       accept: "application/json",
       ...(body !== undefined ? { "content-type": "application/json" } : {}),
     },

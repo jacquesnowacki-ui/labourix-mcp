@@ -7,6 +7,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { api, LabourixError } from "./labourix.js";
 import { asError, asResult } from "./tools.js";
+import { store } from "./store.js";
 
 const uuid = z.string().uuid();
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
@@ -26,17 +27,9 @@ const address = {
   country: z.string().length(2).describe("ISO country code: BE, NL, FR, LU, DE, PL").transform((c) => c.toUpperCase()),
 };
 
-/** Idempotency for creates: a retried call with the same requestId returns the first result. */
-const completed = new Map<string, { at: number; result: unknown }>();
-function remembered(grantId: string, requestId: string) {
-  const hit = completed.get(`${grantId}:${requestId}`);
-  if (hit && Date.now() - hit.at < 24 * 3600_000) return hit.result;
-  return undefined;
-}
-function remember(grantId: string, requestId: string, result: unknown) {
-  completed.set(`${grantId}:${requestId}`, { at: Date.now(), result });
-  if (completed.size > 5000) completed.delete(completed.keys().next().value as string);
-}
+/** Idempotency for creates: a retried call with the same requestId returns the first result (24 h, durable). */
+const remembered = (grantId: string, requestId: string) => store.getIdem(`${grantId}:${requestId}`);
+const remember = (grantId: string, requestId: string, result: unknown) => store.putIdem(`${grantId}:${requestId}`, result, grantId);
 
 function preview(summary: Record<string, unknown>) {
   return asResult({
@@ -89,7 +82,7 @@ export function registerWriteTools(server: McpServer, grantId: string) {
     async (a) => {
       const bad = checkDates(a.startDate, a.endDate) ?? checkAddress(a);
       if (bad) return validationError(bad);
-      const done = remembered(grantId, a.requestId);
+      const done = await remembered(grantId, a.requestId);
       if (done) return asResult({ executed: true, alreadyCreated: true, ...(done as object) });
       try {
         const account = (await api(grantId, "GET", "/assistant/v1/capabilities")) as { workspaceId: string };
@@ -115,8 +108,12 @@ export function registerWriteTools(server: McpServer, grantId: string) {
           description,
           countryCode: a.country,
         })) as { id: string; name: string };
+        // Remember at once: a retry after a later step fails must not create a second project.
+        await remember(grantId, a.requestId, { project: { id: project.id, name: project.name }, note: "Project exists; check sites/budget with get_project." });
+        const warnings: string[] = [];
         if (a.contractValue) {
-          await api(grantId, "PATCH", `/projects/${project.id}`, undefined, { budget: a.contractValue });
+          try { await api(grantId, "PATCH", `/projects/${project.id}`, undefined, { budget: a.contractValue }); }
+          catch (e) { warnings.push(`contract value not saved: ${e instanceof LabourixError ? e.message : "error"}`); }
         }
         let site: unknown;
         let siteError: string | undefined;
@@ -131,8 +128,8 @@ export function registerWriteTools(server: McpServer, grantId: string) {
         } catch (e) {
           siteError = e instanceof LabourixError ? e.message : "site could not be saved";
         }
-        const result = { project: { id: project.id, name: project.name }, site, ...(siteError ? { siteError } : {}) };
-        remember(grantId, a.requestId, result);
+        const result = { project: { id: project.id, name: project.name }, site, ...(siteError ? { siteError } : {}), ...(warnings.length ? { warnings } : {}) };
+        await remember(grantId, a.requestId, result);
         return asResult({ executed: true, ...result });
       } catch (e) {
         return asError(e);

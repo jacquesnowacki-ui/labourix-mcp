@@ -41,10 +41,16 @@ Read tools carry `readOnlyHint`. Responses are capped (50 items / 60k chars) and
 national number, IBAN, birth date and tokens are stripped before they reach the chat.
 `prepare_limosa_declaration` never files on limosa.be.
 
+## Storage
+
+With `DATABASE_URL` set, OAuth clients, Labourix grants (tokens AES-GCM encrypted), our token hashes
+and idempotency keys live in Postgres (`mcp.mcp_kv`, schema via `MCP_DB_SCHEMA`), so deploys keep users
+connected. Without it: in memory (development only). `/health` reports which.
+
 ## Run
 
 ```bash
-cp .env.example .env   # fill TOKEN_ENCRYPTION_KEY: openssl rand -base64 32
+cp .env.example .env   # fill TOKEN_ENCRYPTION_KEY: openssl rand -base64 32; ALLOW_LOCALHOST_REDIRECTS=true for MCP Inspector
 npm ci
 npm run dev
 ```
@@ -54,7 +60,6 @@ or use MCP Inspector (`npx @modelcontextprotocol/inspector`).
 
 ## Before directory submission
 
-- [ ] Move `src/store.ts` and the create_project idempotency cache from memory to Postgres
 - [ ] Next write tools: create_quote, create_invoice, create_worker
 - [ ] Entitlement: plan without AI connector → API answers 402, tool shows upgrade link
 - [ ] Rate limiting per grant, structured audit log (no payloads)

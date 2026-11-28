@@ -20,8 +20,10 @@ export const config = {
   tokenEncryptionKey: required("TOKEN_ENCRYPTION_KEY"),
   /** Redirect URIs a client may register (Claude, ChatGPT). Comma-separated prefixes. */
   allowedRedirectPrefixes: (process.env.ALLOWED_REDIRECT_PREFIXES ??
-    "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect,http://localhost,http://127.0.0.1")
+    "https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback,https://chatgpt.com/connector_platform_oauth_redirect")
     .split(",").map((s) => s.trim()).filter(Boolean),
+  /** Local MCP Inspector / dev clients only. Never enable in production. */
+  allowLocalhostRedirects: process.env.ALLOW_LOCALHOST_REDIRECTS === "true",
   accessTokenTtlSeconds: 3600,
   refreshTokenTtlSeconds: 60 * 60 * 24 * 30,
 };

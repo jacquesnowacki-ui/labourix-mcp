@@ -5,19 +5,27 @@ import { registerWriteTools } from "./writeTools.js";
 import { registerApiTools } from "./apiTools.js";
 
 /** Fields that never leave Labourix through a chat client (GDPR data minimisation). */
-const REDACTED_KEY = /(passport|nationalnumber|national_number|rijksregister|pesel|ssn|insz|iban|bic|password|secret|token|birth|dateofbirth|dob)/i;
-const MAX_ITEMS = 50;
+const REDACTED_WORDS = ["passport", "nationalnumber", "rijksregister", "pesel", "ssn", "insz", "iban", "bic", "swift",
+  "password", "secret", "token", "birth", "birthdate", "dateofbirth", "dob", "bsn", "nir"];
+const MAX_ITEMS = 100;
+
+/** Splits camelCase/snake_case keys into words so 'isPublic' is not caught by 'bic'. */
+function redacted(key: string): boolean {
+  const words = key.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const joined = words.join("");
+  return words.some((w) => REDACTED_WORDS.includes(w)) || ["dateofbirth", "nationalnumber", "passportnumber", "rijksregisternummer"].some((x) => joined.includes(x));
+}
 const MAX_CHARS = 60_000;
 
 function minimise(value: unknown, depth = 0): unknown {
   if (depth > 8) return "…";
   if (Array.isArray(value)) {
     const items = value.slice(0, MAX_ITEMS).map((v) => minimise(v, depth + 1));
-    return value.length > MAX_ITEMS ? [...items, `… ${value.length - MAX_ITEMS} more — narrow the request`] : items;
+    return value.length > MAX_ITEMS ? [...items, `… ${value.length - MAX_ITEMS} more (total ${value.length}) — narrow the request`] : items;
   }
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.entries(value as Record<string, unknown>)
-      .filter(([k]) => !REDACTED_KEY.test(k))
+      .filter(([k]) => !redacted(k))
       .map(([k, v]) => [k, minimise(v, depth + 1)]));
   }
   return value;
@@ -33,6 +41,7 @@ export function asError(e: unknown) {
   const message = e instanceof LabourixError
     ? (e.status === 401 ? "Labourix session ended. Reconnect Labourix in the connector settings."
       : e.status === 403 ? `No access in Labourix: ${e.message}`
+      : e.status === 503 ? "Labourix is unreachable right now. Try again in a moment."
       : e.status === 402 ? `This Labourix plan does not include the AI connector. Upgrade at https://app.labourix.com/billing`
       : `Labourix error ${e.status}: ${e.message}`)
     : "Labourix is unreachable right now. Try again in a moment.";
