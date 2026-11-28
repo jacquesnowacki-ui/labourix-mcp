@@ -1,0 +1,3398 @@
+[
+{
+"method": "POST",
+"path": "/activity",
+"op": "track",
+"area": "activity",
+"body": "Track",
+"bodyFields": [
+"kind:String",
+"path:String",
+"action:String",
+"meta:String",
+"sessionId:String",
+"orgId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/activity/report",
+"op": "report",
+"area": "activity",
+"query": [
+"orgId"
+]
+},
+{
+"method": "GET",
+"path": "/admin/stats",
+"op": "stats",
+"area": "activity"
+},
+{
+"method": "GET",
+"path": "/agent/briefing",
+"op": "briefing",
+"area": "agent"
+},
+{
+"method": "POST",
+"path": "/agent/chat",
+"op": "chat",
+"area": "agent",
+"body": "ChatReq",
+"bodyFields": [
+"message:String",
+"history:List<Map<String,String>>"
+]
+},
+{
+"method": "POST",
+"path": "/agent/confirm",
+"op": "confirm",
+"area": "agent",
+"body": "ConfirmReq",
+"bodyFields": [
+"planId:String"
+]
+},
+{
+"method": "GET",
+"path": "/approvals/{id}",
+"op": "detail",
+"area": "approval"
+},
+{
+"method": "GET",
+"path": "/assistant/v1/capabilities",
+"op": "capabilities",
+"area": "codex"
+},
+{
+"method": "GET",
+"path": "/billing/access",
+"op": "access",
+"area": "billing"
+},
+{
+"method": "POST",
+"path": "/billing/cancel",
+"op": "cancel",
+"area": "billing"
+},
+{
+"method": "GET",
+"path": "/billing/catalog",
+"op": "catalog",
+"area": "billing"
+},
+{
+"method": "POST",
+"path": "/billing/checkout",
+"op": "checkout",
+"area": "billing"
+},
+{
+"method": "GET",
+"path": "/billing/features",
+"op": "features",
+"area": "billing",
+"query": [
+"orgId"
+]
+},
+{
+"method": "GET",
+"path": "/billing/organizations",
+"op": "organizations",
+"area": "billing"
+},
+{
+"method": "POST",
+"path": "/billing/portal",
+"op": "portal",
+"area": "billing"
+},
+{
+"method": "POST",
+"path": "/billing/quote",
+"op": "quote",
+"area": "billing"
+},
+{
+"method": "POST",
+"path": "/billing/recovery",
+"op": "recovery",
+"area": "billing"
+},
+{
+"method": "POST",
+"path": "/billing/refresh",
+"op": "refresh",
+"area": "billing"
+},
+{
+"method": "GET",
+"path": "/billing/requests",
+"op": "list",
+"area": "billing",
+"query": [
+"orgId"
+]
+},
+{
+"method": "POST",
+"path": "/billing/requests",
+"op": "create",
+"area": "billing"
+},
+{
+"method": "GET",
+"path": "/billing/status",
+"op": "status",
+"area": "billing",
+"query": [
+"orgId"
+]
+},
+{
+"method": "GET",
+"path": "/cameras",
+"op": "list",
+"area": "camera"
+},
+{
+"method": "POST",
+"path": "/cameras",
+"op": "create",
+"area": "camera",
+"body": "SaveCamera",
+"bodyFields": [
+"name:String",
+"streamUrl:String",
+"orgId:UUID",
+"projectId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/cameras/badge/{workerUserId}.png",
+"op": "badge",
+"area": "camera",
+"query": [
+"size?"
+]
+},
+{
+"method": "GET",
+"path": "/cameras/my-badge.png",
+"op": "myBadge",
+"area": "camera",
+"query": [
+"size?"
+]
+},
+{
+"method": "GET",
+"path": "/cameras/scans",
+"op": "scansForDay",
+"area": "camera",
+"query": [
+"date?"
+]
+},
+{
+"method": "DELETE",
+"path": "/cameras/{id}",
+"op": "delete",
+"area": "camera"
+},
+{
+"method": "PATCH",
+"path": "/cameras/{id}",
+"op": "update",
+"area": "camera",
+"body": "SaveCamera",
+"bodyFields": [
+"name:String",
+"streamUrl:String",
+"orgId:UUID",
+"projectId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/ciaw/day",
+"op": "day",
+"area": "ciaw",
+"query": [
+"date?"
+]
+},
+{
+"method": "GET",
+"path": "/ciaw/me/{projectId}",
+"op": "mine",
+"area": "ciaw"
+},
+{
+"method": "POST",
+"path": "/ciaw/projects/{projectId}",
+"op": "setRequired",
+"area": "ciaw",
+"query": [
+"required?",
+"duc?"
+]
+},
+{
+"method": "POST",
+"path": "/compliance/document-expiry/run",
+"op": "run",
+"area": "document"
+},
+{
+"method": "DELETE",
+"path": "/contacts/{id}",
+"op": "deleteContact",
+"area": "orgdata"
+},
+{
+"method": "PATCH",
+"path": "/contacts/{id}",
+"op": "updateContact",
+"area": "orgdata",
+"body": "ContactReq",
+"bodyFields": [
+"name:String",
+"email:String",
+"phone:String",
+"role:String",
+"notes:String",
+"primaryContact:Boolean",
+"preferredLanguage:String"
+]
+},
+{
+"method": "GET",
+"path": "/contract-templates",
+"op": "list",
+"area": "contract"
+},
+{
+"method": "POST",
+"path": "/contract-templates",
+"op": "upload",
+"area": "contract",
+"query": [
+"file",
+"workerType?",
+"name?",
+"orgId?"
+]
+},
+{
+"method": "DELETE",
+"path": "/contract-templates/{id}",
+"op": "delete",
+"area": "contract"
+},
+{
+"method": "DELETE",
+"path": "/cost-items/{id}",
+"op": "delete",
+"area": "workerprofile"
+},
+{
+"method": "PATCH",
+"path": "/cost-items/{id}",
+"op": "update",
+"area": "workerprofile",
+"body": "CostItemReq",
+"bodyFields": [
+"label:String",
+"category:String",
+"amount:BigDecimal",
+"period:String"
+]
+},
+{
+"method": "GET",
+"path": "/country-checklist/supported",
+"op": "supported",
+"area": "countryrules"
+},
+{
+"method": "GET",
+"path": "/crm/accounts/{clientOrgId}",
+"op": "account",
+"area": "crm"
+},
+{
+"method": "GET",
+"path": "/crm/calendar",
+"op": "calendar",
+"area": "calendar",
+"query": [
+"ownerOrgId",
+"ownerUserId?"
+]
+},
+{
+"method": "GET",
+"path": "/crm/dashboard",
+"op": "dashboard",
+"area": "crm",
+"query": [
+"ownerOrgId",
+"ownerUserId?",
+"windowDays?",
+"staleDays?"
+]
+},
+{
+"method": "POST",
+"path": "/crm/enrichment/confirm",
+"op": "confirm",
+"area": "enrichment",
+"body": "ConfirmRequest",
+"bodyFields": [
+"previewToken:String!",
+"reviewed:Boolean!",
+"opportunity:CreateOpportunity!",
+"acceptedCompany:AcceptedCompany",
+"officialDomainConfirmed:Boolean",
+"acceptFetchedLogo:Boolean",
+"replacementLogoDataUrl:String",
+"allowAmbiguousCreate:Boolean"
+]
+},
+{
+"method": "POST",
+"path": "/crm/enrichment/preview",
+"op": "preview",
+"area": "enrichment",
+"body": "PreviewRequest",
+"bodyFields": [
+"ownerOrgId:UUID!",
+"vatNumber:String",
+"countryCode:String",
+"companyName:String",
+"contactName:String",
+"contactEmail:String",
+"contactPhone:String"
+]
+},
+{
+"method": "GET",
+"path": "/crm/inbox",
+"op": "list",
+"area": "inbox",
+"query": [
+"ownerOrgId"
+]
+},
+{
+"method": "GET",
+"path": "/crm/inbox/availability",
+"op": "availability",
+"area": "inbox"
+},
+{
+"method": "POST",
+"path": "/crm/inbox/demo-message",
+"op": "demoIncoming",
+"area": "inbox",
+"body": "DemoIncomingRequest",
+"bodyFields": [
+"ownerOrgId:UUID!",
+"opportunityId:UUID",
+"assignedUserId:UUID",
+"channel:String!",
+"contactName:String",
+"contactAddress:String",
+"subject:String",
+"body:String!"
+]
+},
+{
+"method": "POST",
+"path": "/crm/inbox/{id}/approve",
+"op": "approve",
+"area": "inbox",
+"body": "ApproveRequest",
+"bodyFields": [
+"body:String!",
+"version:Long"
+]
+},
+{
+"method": "PUT",
+"path": "/crm/meetings/{id}",
+"op": "update",
+"area": "calendar",
+"body": "MeetingRequest",
+"bodyFields": [
+"contactId:UUID",
+"recipientName:String",
+"recipientEmail:String!",
+"title:String!",
+"startsAtLocal:LocalDateTime!",
+"durationMinutes:int",
+"timezone:String!",
+"location:String",
+"message:String",
+"idempotencyKey:String",
+"version:Long"
+]
+},
+{
+"method": "POST",
+"path": "/crm/meetings/{id}/cancel",
+"op": "cancel",
+"area": "calendar",
+"query": [
+"version?"
+]
+},
+{
+"method": "GET",
+"path": "/crm/my-day",
+"op": "myDay",
+"area": "crm",
+"query": [
+"ownerOrgId",
+"ownerUserId?"
+]
+},
+{
+"method": "GET",
+"path": "/crm/opportunities",
+"op": "list",
+"area": "crm",
+"query": [
+"ownerOrgId",
+"stage?",
+"status?",
+"ownerUserId?",
+"q?",
+"page?",
+"size?"
+]
+},
+{
+"method": "POST",
+"path": "/crm/opportunities",
+"op": "create",
+"area": "crm",
+"body": "CreateOpportunity",
+"bodyFields": [
+"ownerOrgId:UUID!",
+"title:String!",
+"clientOrgId:UUID",
+"companyName:String",
+"countryCode:String",
+"contactName:String",
+"contactEmail:String",
+"contactPhone:String",
+"preferredLanguage:String",
+"stage:String",
+"source:String",
+"estimatedValue:BigDecimal",
+"currency:String",
+"expectedStartDate:LocalDate",
+"endDate:LocalDate",
+"siteAddress:String",
+"siteCountry:String",
+"trade:String",
+"unit:String",
+"quantity:BigDecimal",
+"probability:Integer",
+"nextAction:String",
+"nextActionAt:LocalDate",
+"notes:String",
+"ownerUserId:UUID",
+"ownerUserIds:List<UUID>",
+"tenderDeadline:LocalDate",
+"workType:String",
+"durationDays:Integer",
+"crewSize:Integer",
+"customerReference:String",
+"scopeLines:List<ScopeLineInput>"
+]
+},
+{
+"method": "DELETE",
+"path": "/crm/opportunities/{id}",
+"op": "delete",
+"area": "crm"
+},
+{
+"method": "GET",
+"path": "/crm/opportunities/{id}",
+"op": "get",
+"area": "crm"
+},
+{
+"method": "PATCH",
+"path": "/crm/opportunities/{id}",
+"op": "update",
+"area": "crm",
+"body": "UpdateOpportunity",
+"bodyFields": [
+"title:String",
+"clientOrgId:UUID",
+"primaryContactId:UUID",
+"estimatedValue:BigDecimal",
+"currency:String",
+"expectedStartDate:LocalDate",
+"endDate:LocalDate",
+"siteAddress:String",
+"source:String",
+"siteCountry:String",
+"trade:String",
+"unit:String",
+"quantity:BigDecimal",
+"probability:Integer",
+"nextAction:String",
+"nextActionAt:LocalDate",
+"notes:String",
+"lostReason:String",
+"lostReasonCode:String",
+"ownerUserId:UUID",
+"ownerUserIds:List<UUID>",
+"tenderDeadline:LocalDate",
+"workType:String",
+"durationDays:Integer",
+"crewSize:Integer",
+"customerReference:String",
+"clearNextAction:Boolean",
+"clearNextActionAt:Boolean",
+"clearExpectedStartDate:Boolean",
+"clearEndDate:Boolean",
+"clearEstimatedValue:Boolean",
+"clearQuantity:Boolean",
+"version:Long"
+]
+},
+{
+"method": "POST",
+"path": "/crm/opportunities/{id}/activities",
+"op": "activity",
+"area": "crm",
+"body": "ActivityRequest",
+"bodyFields": [
+"kind:String",
+"body:String!"
+]
+},
+{
+"method": "POST",
+"path": "/crm/opportunities/{id}/convert",
+"op": "convert",
+"area": "crm",
+"body": "ConvertRequest",
+"bodyFields": [
+"confirmedWon:Boolean",
+"startDate:LocalDate",
+"countryCode:String"
+]
+},
+{
+"method": "POST",
+"path": "/crm/opportunities/{id}/quote",
+"op": "quote",
+"area": "crm"
+},
+{
+"method": "PUT",
+"path": "/crm/opportunities/{id}/scope",
+"op": "scope",
+"area": "crm",
+"body": "ScopeRequest",
+"bodyFields": [
+"version:Long"
+]
+},
+{
+"method": "POST",
+"path": "/crm/opportunities/{id}/stage",
+"op": "stage",
+"area": "crm",
+"body": "StageRequest",
+"bodyFields": [
+"stage:String!",
+"lostReasonCode:String",
+"lostReason:String",
+"version:Long"
+]
+},
+{
+"method": "POST",
+"path": "/crm/opportunities/{opportunityId}/meetings",
+"op": "schedule",
+"area": "calendar",
+"body": "MeetingRequest",
+"bodyFields": [
+"contactId:UUID",
+"recipientName:String",
+"recipientEmail:String!",
+"title:String!",
+"startsAtLocal:LocalDateTime!",
+"durationMinutes:int",
+"timezone:String!",
+"location:String",
+"message:String",
+"idempotencyKey:String",
+"version:Long"
+]
+},
+{
+"method": "GET",
+"path": "/crm/summary",
+"op": "summary",
+"area": "crm",
+"query": [
+"ownerOrgId",
+"ownerUserId?"
+]
+},
+{
+"method": "GET",
+"path": "/crm/team",
+"op": "team",
+"area": "crm",
+"query": [
+"ownerOrgId"
+]
+},
+{
+"method": "GET",
+"path": "/dashboard/project-map",
+"op": "projectMap",
+"area": "dashboard"
+},
+{
+"method": "GET",
+"path": "/dashboard/summary",
+"op": "summary",
+"area": "dashboard"
+},
+{
+"method": "POST",
+"path": "/demo/seed",
+"op": "seed",
+"area": "demo"
+},
+{
+"method": "GET",
+"path": "/demo/status",
+"op": "status",
+"area": "demo"
+},
+{
+"method": "POST",
+"path": "/demo/wipe",
+"op": "wipe",
+"area": "demo"
+},
+{
+"method": "GET",
+"path": "/fleet/dispatch/{kind}/{id}",
+"op": "dispatch",
+"area": "fleet"
+},
+{
+"method": "GET",
+"path": "/houses",
+"op": "list",
+"area": "housing"
+},
+{
+"method": "POST",
+"path": "/houses",
+"op": "save",
+"area": "housing"
+},
+{
+"method": "DELETE",
+"path": "/houses/assignments/{assignmentId}",
+"op": "removeAssignment",
+"area": "housing"
+},
+{
+"method": "POST",
+"path": "/houses/import-invoice",
+"op": "importInvoice",
+"area": "housing",
+"query": [
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/houses/photos/{photoId}",
+"op": "photo",
+"area": "housing"
+},
+{
+"method": "GET",
+"path": "/houses/summary",
+"op": "summary",
+"area": "housing"
+},
+{
+"method": "GET",
+"path": "/houses/travel/{projectId}",
+"op": "travel",
+"area": "housing"
+},
+{
+"method": "DELETE",
+"path": "/houses/{id}",
+"op": "delete",
+"area": "housing"
+},
+{
+"method": "GET",
+"path": "/houses/{id}",
+"op": "detail",
+"area": "housing"
+},
+{
+"method": "POST",
+"path": "/houses/{id}/assign",
+"op": "assign",
+"area": "housing"
+},
+{
+"method": "POST",
+"path": "/houses/{id}/fines",
+"op": "addFine",
+"area": "housing"
+},
+{
+"method": "POST",
+"path": "/houses/{id}/photos",
+"op": "uploadPhoto",
+"area": "housing",
+"query": [
+"kind?",
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/invoices",
+"op": "list",
+"area": "invoice"
+},
+{
+"method": "POST",
+"path": "/invoices",
+"op": "create",
+"area": "invoice"
+},
+{
+"method": "GET",
+"path": "/invoices/preview",
+"op": "preview",
+"area": "invoice",
+"query": [
+"projectId",
+"from?",
+"to?",
+"phase?"
+]
+},
+{
+"method": "DELETE",
+"path": "/invoices/{id}",
+"op": "delete",
+"area": "invoice"
+},
+{
+"method": "GET",
+"path": "/invoices/{id}",
+"op": "detail",
+"area": "invoice"
+},
+{
+"method": "POST",
+"path": "/invoices/{id}/ksef-send",
+"op": "ksefSend",
+"area": "invoice"
+},
+{
+"method": "GET",
+"path": "/invoices/{id}/pdf",
+"op": "pdf",
+"area": "invoice"
+},
+{
+"method": "POST",
+"path": "/invoices/{id}/peppol-send",
+"op": "peppolSend",
+"area": "invoice"
+},
+{
+"method": "POST",
+"path": "/invoices/{id}/request-approval",
+"op": "requestApproval",
+"area": "invoice"
+},
+{
+"method": "PATCH",
+"path": "/invoices/{id}/status",
+"op": "status",
+"area": "invoice"
+},
+{
+"method": "GET",
+"path": "/invoices/{id}/ubl",
+"op": "ubl",
+"area": "invoice"
+},
+{
+"method": "GET",
+"path": "/issues/open",
+"op": "open",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/issues/{messageId}/assign",
+"op": "assign",
+"area": "collab",
+"body": "AssignReq",
+"bodyFields": [
+"userId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/issues/{messageId}/forward",
+"op": "forward",
+"area": "collab"
+},
+{
+"method": "GET",
+"path": "/ksef/status",
+"op": "status",
+"area": "invoice"
+},
+{
+"method": "POST",
+"path": "/ksef/test",
+"op": "test",
+"area": "invoice"
+},
+{
+"method": "GET",
+"path": "/leads",
+"op": "feed",
+"area": "site",
+"query": [
+"since?"
+]
+},
+{
+"method": "POST",
+"path": "/leads",
+"op": "create",
+"area": "site",
+"body": "LeadReq",
+"bodyFields": [
+"kind:String",
+"name:String",
+"email:String",
+"phone:String",
+"company:String",
+"workers:Integer",
+"country:String",
+"message:String",
+"locale:String",
+"source:String",
+"website:String"
+]
+},
+{
+"method": "GET",
+"path": "/leave",
+"op": "list",
+"area": "leave",
+"query": [
+"status?"
+]
+},
+{
+"method": "POST",
+"path": "/leave",
+"op": "record",
+"area": "leave"
+},
+{
+"method": "PATCH",
+"path": "/leave/{id}/decide",
+"op": "decide",
+"area": "leave"
+},
+{
+"method": "GET",
+"path": "/leave/{id}/impact",
+"op": "impact",
+"area": "leave"
+},
+{
+"method": "GET",
+"path": "/legal/reviews",
+"op": "list",
+"area": "legal"
+},
+{
+"method": "POST",
+"path": "/legal/reviews/multipart/form-data",
+"op": "upload",
+"area": "legal",
+"query": [
+"file"
+]
+},
+{
+"method": "DELETE",
+"path": "/legal/reviews/{id}",
+"op": "delete",
+"area": "legal"
+},
+{
+"method": "GET",
+"path": "/legal/reviews/{id}",
+"op": "get",
+"area": "legal"
+},
+{
+"method": "GET",
+"path": "/legal/reviews/{id}/client-letter",
+"op": "clientLetter",
+"area": "legal",
+"query": [
+"regenerate?"
+]
+},
+{
+"method": "GET",
+"path": "/legal/reviews/{id}/client-letter.pdf",
+"op": "clientLetterPdf",
+"area": "legal"
+},
+{
+"method": "GET",
+"path": "/legal/reviews/{id}/file",
+"op": "file",
+"area": "legal"
+},
+{
+"method": "GET",
+"path": "/limosa/audit",
+"op": "auditList",
+"area": "limosa",
+"query": [
+"projectId"
+]
+},
+{
+"method": "POST",
+"path": "/limosa/audit",
+"op": "audit",
+"area": "limosa"
+},
+{
+"method": "GET",
+"path": "/limosa/batch",
+"op": "batch",
+"area": "limosa",
+"query": [
+"projectId",
+"teamId?"
+]
+},
+{
+"method": "GET",
+"path": "/limosa/declaration",
+"op": "declaration",
+"area": "limosa",
+"query": [
+"workerUserId",
+"projectId",
+"type?"
+]
+},
+{
+"method": "GET",
+"path": "/limosa/mapping",
+"op": "mapping",
+"area": "limosa",
+"query": [
+"type?"
+]
+},
+{
+"method": "POST",
+"path": "/limosa/receipt",
+"op": "receipt",
+"area": "limosa"
+},
+{
+"method": "GET",
+"path": "/me",
+"op": "me",
+"area": "me"
+},
+{
+"method": "POST",
+"path": "/me/break/start",
+"op": "startBreak",
+"area": "me"
+},
+{
+"method": "POST",
+"path": "/me/break/stop",
+"op": "stopBreak",
+"area": "me"
+},
+{
+"method": "POST",
+"path": "/me/change-password",
+"op": "changePassword",
+"area": "me",
+"body": "ChangePasswordRequest",
+"bodyFields": [
+"currentPassword:String!",
+"newPassword:String!"
+]
+},
+{
+"method": "POST",
+"path": "/me/clock-in",
+"op": "clockIn",
+"area": "me",
+"body": "ClockInReq",
+"bodyFields": [
+"projectId:UUID",
+"lat:Double",
+"lng:Double"
+]
+},
+{
+"method": "POST",
+"path": "/me/clock-out",
+"op": "clockOut",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/clock-status",
+"op": "clockStatus",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/cost-items",
+"op": "costItems",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/earnings",
+"op": "earnings",
+"area": "me",
+"query": [
+"month?"
+]
+},
+{
+"method": "GET",
+"path": "/me/fines",
+"op": "fines",
+"area": "me"
+},
+{
+"method": "POST",
+"path": "/me/fines/{id}/dispute",
+"op": "dispute",
+"area": "me",
+"body": "DisputeReq",
+"bodyFields": [
+"note:String"
+]
+},
+{
+"method": "GET",
+"path": "/me/fleet",
+"op": "fleet",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/house",
+"op": "myHouse",
+"area": "housing"
+},
+{
+"method": "POST",
+"path": "/me/house/photo",
+"op": "uploadPhoto",
+"area": "housing",
+"query": [
+"kind?",
+"note?",
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/me/house/photos/{photoId}",
+"op": "photo",
+"area": "housing"
+},
+{
+"method": "GET",
+"path": "/me/leave",
+"op": "mine",
+"area": "leave"
+},
+{
+"method": "POST",
+"path": "/me/leave",
+"op": "request",
+"area": "leave"
+},
+{
+"method": "PATCH",
+"path": "/me/preferences",
+"op": "preferences",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/projects",
+"op": "projects",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/projects/{id}",
+"op": "project",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/projects/{id}/handover",
+"op": "myHandover",
+"area": "report"
+},
+{
+"method": "POST",
+"path": "/me/projects/{id}/ready",
+"op": "markReady",
+"area": "report"
+},
+{
+"method": "GET",
+"path": "/me/projects/{id}/sites",
+"op": "sites",
+"area": "me"
+},
+{
+"method": "GET",
+"path": "/me/projects/{id}/tasks",
+"op": "tasks",
+"area": "me"
+},
+{
+"method": "POST",
+"path": "/me/projects/{id}/tasks",
+"op": "create",
+"area": "me",
+"body": "NewTask",
+"bodyFields": [
+"name:String",
+"description:String",
+"issueCategory:String",
+"parentTaskId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/me/projects/{projectId}/documents",
+"op": "sharedDocs",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/me/projects/{projectId}/tasks/{taskId}/done",
+"op": "markDone",
+"area": "me",
+"body": "TaskDoneReq",
+"bodyFields": [
+"done:boolean"
+]
+},
+{
+"method": "GET",
+"path": "/me/projects/{projectId}/tasks/{taskId}/messages",
+"op": "messages",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/me/projects/{projectId}/tasks/{taskId}/messages",
+"op": "post",
+"area": "collab",
+"body": "MsgReq",
+"bodyFields": [
+"body:String",
+"flag:String",
+"issueCategory:String",
+"parentId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/me/submit-hours",
+"op": "submitHours",
+"area": "me",
+"query": [
+"projectId"
+]
+},
+{
+"method": "POST",
+"path": "/me/task-messages/{messageId}/photo",
+"op": "uploadPhotoWorker",
+"area": "collab",
+"query": [
+"file"
+]
+},
+{
+"method": "POST",
+"path": "/me/work-photo",
+"op": "upload",
+"area": "work",
+"query": [
+"file",
+"which"
+]
+},
+{
+"method": "GET",
+"path": "/migration/jobs",
+"op": "list",
+"area": "migration",
+"query": [
+"orgId"
+]
+},
+{
+"method": "POST",
+"path": "/migration/multipart/form-data",
+"op": "upload",
+"area": "migration",
+"query": [
+"file",
+"orgId"
+]
+},
+{
+"method": "POST",
+"path": "/migration/{id}/checkout",
+"op": "checkout",
+"area": "migration"
+},
+{
+"method": "POST",
+"path": "/migration/{id}/start-full",
+"op": "startFull",
+"area": "migration"
+},
+{
+"method": "GET",
+"path": "/network",
+"op": "network",
+"area": "org"
+},
+{
+"method": "GET",
+"path": "/notifications",
+"op": "notifications",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/notifications/read-all",
+"op": "readAll",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/notifications/{id}/read",
+"op": "read",
+"area": "collab"
+},
+{
+"method": "DELETE",
+"path": "/org-documents/{id}",
+"op": "deleteDoc",
+"area": "orgdata"
+},
+{
+"method": "PATCH",
+"path": "/org-documents/{id}",
+"op": "updateDoc",
+"area": "orgdata",
+"body": "DocReq",
+"bodyFields": [
+"name:String",
+"docType:String",
+"source:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations",
+"op": "mine",
+"area": "org"
+},
+{
+"method": "POST",
+"path": "/organizations",
+"op": "create",
+"area": "org",
+"body": "CreateOrg",
+"bodyFields": [
+"name:String!",
+"countryCode:String!",
+"orgType:OrgType",
+"vatNumber:String",
+"vatVerified:Boolean",
+"address:String",
+"city:String",
+"postalCode:String",
+"contactEmail:String",
+"contactPhone:String",
+"parentOrgId:UUID",
+"asSubcontractor:Boolean",
+"commercialStatus:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{id}",
+"op": "get",
+"area": "org"
+},
+{
+"method": "GET",
+"path": "/organizations/{id}/members",
+"op": "members",
+"area": "org"
+},
+{
+"method": "POST",
+"path": "/organizations/{id}/members",
+"op": "addMember",
+"area": "org",
+"body": "CreateMember",
+"bodyFields": [
+"fullName:String!",
+"email:String",
+"role:OrgRole",
+"defaultLanguage:String",
+"workerType:String",
+"emailMode:String",
+"contactEmail:String"
+]
+},
+{
+"method": "DELETE",
+"path": "/organizations/{orgId}",
+"op": "deleteOrg",
+"area": "org",
+"query": [
+"cascade?"
+]
+},
+{
+"method": "PATCH",
+"path": "/organizations/{orgId}",
+"op": "update",
+"area": "org",
+"body": "UpdateOrg",
+"bodyFields": [
+"name:String",
+"countryCode:String",
+"vatNumber:String",
+"vatVerified:Boolean",
+"address:String",
+"city:String",
+"postalCode:String",
+"contactEmail:String",
+"contactPhone:String",
+"preferredLanguage:String",
+"contactPerson:String",
+"commercialStatus:String",
+"description:String",
+"website:String",
+"trades:String",
+"showInNetwork:Boolean",
+"networkStatus:String",
+"iban:String",
+"bic:String",
+"ksefToken:String",
+"ksefEnv:String",
+"active:Boolean",
+"limosaSector:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/contacts",
+"op": "contacts",
+"area": "orgdata"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/contacts",
+"op": "createContact",
+"area": "orgdata",
+"body": "ContactReq",
+"bodyFields": [
+"name:String",
+"email:String",
+"phone:String",
+"role:String",
+"notes:String",
+"primaryContact:Boolean",
+"preferredLanguage:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/country-checklist/{countryCode}",
+"op": "checklist",
+"area": "countryrules"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/country-checklist/{countryCode}/{itemKey}",
+"op": "setItem",
+"area": "countryrules",
+"body": "ItemReq",
+"bodyFields": [
+"done:boolean",
+"note:String"
+]
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/country-days",
+"op": "forOrg",
+"area": "countrydays",
+"body": "Req",
+"bodyFields": [
+"workerUserIds:List<UUID>"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/documents",
+"op": "docs",
+"area": "orgdata"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/documents",
+"op": "createDoc",
+"area": "orgdata",
+"body": "DocReq",
+"bodyFields": [
+"name:String",
+"docType:String",
+"source:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/lez/status",
+"op": "status",
+"area": "fleet"
+},
+{
+"method": "DELETE",
+"path": "/organizations/{orgId}/logo",
+"op": "delete",
+"area": "org"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/logo",
+"op": "get",
+"area": "org"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/logo",
+"op": "upload",
+"area": "org",
+"query": [
+"file"
+]
+},
+{
+"method": "DELETE",
+"path": "/organizations/{orgId}/members/{memberId}",
+"op": "removeMember",
+"area": "org"
+},
+{
+"method": "PATCH",
+"path": "/organizations/{orgId}/members/{memberId}",
+"op": "updateMember",
+"area": "org",
+"body": "UpdateMember",
+"bodyFields": [
+"fullName:String",
+"role:OrgRole",
+"defaultLanguage:String",
+"requireGeoClockin:Boolean",
+"workerType:String",
+"employmentStatus:String"
+]
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/members/{memberId}/password",
+"op": "setPassword",
+"area": "org",
+"body": "PasswordReq",
+"bodyFields": [
+"password:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/news",
+"op": "news",
+"area": "news"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/price-book",
+"op": "priceBook",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/price-book",
+"op": "savePriceItem",
+"area": "quote",
+"body": "PriceItemReq",
+"bodyFields": [
+"id:UUID",
+"code:String",
+"name:String",
+"unit:String",
+"costLabor:BigDecimal",
+"costMaterial:BigDecimal",
+"costEquipment:BigDecimal",
+"marginPct:BigDecimal",
+"salePrice:BigDecimal",
+"category:String"
+]
+},
+{
+"method": "DELETE",
+"path": "/organizations/{orgId}/price-book/{id}",
+"op": "deletePriceItem",
+"area": "quote"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/price-book/{itemId}/suggestion",
+"op": "suggestion",
+"area": "quote"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/quotes",
+"op": "list",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/quotes",
+"op": "create",
+"area": "quote",
+"body": "CreateQuote",
+"bodyFields": [
+"clientOrgId:UUID",
+"title:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/retention/status",
+"op": "status",
+"area": "retention"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/retention/{subjectOrgId}/auto-check",
+"op": "autoCheck",
+"area": "retention"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/retention/{subjectOrgId}/check",
+"op": "record",
+"area": "retention",
+"body": "CheckReq",
+"bodyFields": [
+"socialDebt:Boolean",
+"fiscalDebt:Boolean",
+"retentionSocialPct:BigDecimal",
+"retentionFiscalPct:BigDecimal",
+"reference:String",
+"notes:String",
+"validUntil:LocalDate"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/retention/{subjectOrgId}/history",
+"op": "history",
+"area": "retention"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/scheduling/suggest",
+"op": "suggest",
+"area": "planning",
+"query": [
+"teamId?",
+"hours?",
+"crewSize?"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/teams",
+"op": "byOrg",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/teams",
+"op": "createForOrg",
+"area": "project",
+"body": "OrgTeam",
+"bodyFields": [
+"name:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/tools",
+"op": "tools",
+"area": "fleet"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/tools",
+"op": "createTool",
+"area": "fleet",
+"body": "CreateTool",
+"bodyFields": [
+"name:String",
+"identifier:String",
+"assignedTeamId:UUID",
+"conditionState:String",
+"notes:String",
+"defects:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/vehicles",
+"op": "vehicles",
+"area": "fleet"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/vehicles",
+"op": "createVehicle",
+"area": "fleet",
+"body": "CreateVehicle",
+"bodyFields": [
+"plate:String",
+"make:String",
+"model:String",
+"fuelType:String",
+"consumptionLPer100:BigDecimal",
+"assignedTeamId:UUID",
+"odometerKm:Integer",
+"keysCount:Integer",
+"notes:String",
+"defects:String",
+"monthlyFixedCost:BigDecimal"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/worker-document-requirements",
+"op": "requirementsForOrg",
+"area": "document"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/worker-documents",
+"op": "forOrg",
+"area": "document"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/worker-documents/summary",
+"op": "summaryForOrg",
+"area": "document"
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/worker-rates",
+"op": "rates",
+"area": "money"
+},
+{
+"method": "POST",
+"path": "/organizations/{orgId}/worker-rates",
+"op": "setRate",
+"area": "money",
+"body": "SetRate",
+"bodyFields": [
+"userId:UUID!",
+"hourlyCost:BigDecimal!",
+"currency:String"
+]
+},
+{
+"method": "GET",
+"path": "/organizations/{orgId}/workers/{workerUserId}/country-days",
+"op": "forWorker",
+"area": "countrydays"
+},
+{
+"method": "GET",
+"path": "/organizations/{ownerOrgId}/clients",
+"op": "clients",
+"area": "ocr"
+},
+{
+"method": "POST",
+"path": "/organizations/{sourceId}/consolidate-into/{targetId}",
+"op": "consolidate",
+"area": "org"
+},
+{
+"method": "GET",
+"path": "/planning",
+"op": "list",
+"area": "planning",
+"query": [
+"orgId"
+]
+},
+{
+"method": "POST",
+"path": "/planning",
+"op": "create",
+"area": "planning",
+"body": "CreatePlan",
+"bodyFields": [
+"teamId:UUID!",
+"projectId:UUID!",
+"siteId:UUID",
+"workDate:LocalDate!",
+"note:String"
+]
+},
+{
+"method": "POST",
+"path": "/planning/range",
+"op": "createRange",
+"area": "planning",
+"body": "CreateRange",
+"bodyFields": [
+"teamId:UUID!",
+"projectId:UUID!",
+"siteId:UUID",
+"from:LocalDate!",
+"to:LocalDate!",
+"includeWeekends:boolean",
+"note:String"
+]
+},
+{
+"method": "DELETE",
+"path": "/planning/{id}",
+"op": "delete",
+"area": "planning"
+},
+{
+"method": "DELETE",
+"path": "/project-documents/{docId}",
+"op": "deleteDoc",
+"area": "collab"
+},
+{
+"method": "PATCH",
+"path": "/project-documents/{docId}",
+"op": "updateDoc",
+"area": "collab",
+"body": "DocShareReq",
+"bodyFields": [
+"name:String",
+"sharedWithWorkers:Boolean",
+"sharedWithClient:Boolean"
+]
+},
+{
+"method": "GET",
+"path": "/project-documents/{docId}/file",
+"op": "document",
+"area": "collab"
+},
+{
+"method": "GET",
+"path": "/projects",
+"op": "list",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/projects",
+"op": "create",
+"area": "project",
+"body": "CreateProject",
+"bodyFields": [
+"ownerOrgId:UUID!",
+"name:String!",
+"startDate:LocalDate!",
+"endDate:LocalDate",
+"clientOrgId:UUID",
+"description:String",
+"countryCode:String"
+]
+},
+{
+"method": "GET",
+"path": "/projects/archived",
+"op": "archived",
+"area": "project"
+},
+{
+"method": "GET",
+"path": "/projects/planning-summary",
+"op": "planningSummary",
+"area": "project"
+},
+{
+"method": "DELETE",
+"path": "/projects/{id}",
+"op": "delete",
+"area": "project"
+},
+{
+"method": "GET",
+"path": "/projects/{id}",
+"op": "get",
+"area": "project"
+},
+{
+"method": "PATCH",
+"path": "/projects/{id}",
+"op": "update",
+"area": "project",
+"body": "UpdateProject",
+"bodyFields": [
+"name:String",
+"startDate:LocalDate",
+"endDate:LocalDate",
+"description:String",
+"status:String",
+"clientOrgId:UUID",
+"countryCode:String",
+"billingType:String",
+"hourlyRate:BigDecimal",
+"budget:BigDecimal",
+"areaM2:BigDecimal"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{id}/archive",
+"op": "archive",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/projects/{id}/client-requests/{taskId}/decide",
+"op": "decideClientRequest",
+"area": "clientportal",
+"body": "DecideReq",
+"bodyFields": [
+"approve:boolean"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{id}/comments",
+"op": "list",
+"area": "clientportal"
+},
+{
+"method": "POST",
+"path": "/projects/{id}/comments",
+"op": "post",
+"area": "clientportal",
+"body": "CommentReq",
+"bodyFields": [
+"body:String",
+"taskId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{id}/daily-photo",
+"op": "setDailyPhoto",
+"area": "clientportal",
+"body": "DailyPhotoReq",
+"bodyFields": [
+"required:boolean"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{id}/handover",
+"op": "handover",
+"area": "report"
+},
+{
+"method": "POST",
+"path": "/projects/{id}/manager",
+"op": "setManager",
+"area": "clientportal",
+"body": "ManagerReq",
+"bodyFields": [
+"managerUserId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{id}/portal-invite",
+"op": "invite",
+"area": "clientportal",
+"body": "InviteReq",
+"bodyFields": [
+"toEmail:String"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{id}/portal-link",
+"op": "link",
+"area": "clientportal"
+},
+{
+"method": "GET",
+"path": "/projects/{id}/report.pdf",
+"op": "report",
+"area": "report"
+},
+{
+"method": "PATCH",
+"path": "/projects/{id}/schedule",
+"op": "setSchedule",
+"area": "project",
+"body": "ScheduleReq",
+"bodyFields": [
+"workSchedule:String"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{id}/summary",
+"op": "summary",
+"area": "project"
+},
+{
+"method": "GET",
+"path": "/projects/{id}/team-chat",
+"op": "teamChat",
+"area": "clientportal"
+},
+{
+"method": "POST",
+"path": "/projects/{id}/team-chat",
+"op": "teamChatPost",
+"area": "clientportal",
+"body": "CommentReq",
+"bodyFields": [
+"body:String",
+"taskId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{id}/unarchive",
+"op": "unarchive",
+"area": "project"
+},
+{
+"method": "GET",
+"path": "/projects/{id}/workflow",
+"op": "workflow",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/projects/{id}/workflow/items",
+"op": "addWorkflowItem",
+"area": "project",
+"body": "WorkflowItemReq",
+"bodyFields": [
+"phaseCode:String",
+"label:String",
+"completed:Boolean"
+]
+},
+{
+"method": "DELETE",
+"path": "/projects/{id}/workflow/items/{itemId}",
+"op": "deleteWorkflowItem",
+"area": "project"
+},
+{
+"method": "PATCH",
+"path": "/projects/{id}/workflow/items/{itemId}",
+"op": "updateWorkflowItem",
+"area": "project",
+"body": "WorkflowItemReq",
+"bodyFields": [
+"phaseCode:String",
+"label:String",
+"completed:Boolean"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/approvals",
+"op": "list",
+"area": "approval"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/approvals",
+"op": "create",
+"area": "approval"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/approvals/preview",
+"op": "preview",
+"area": "approval"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/documents",
+"op": "docs",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/documents",
+"op": "createDoc",
+"area": "collab",
+"body": "DocReq",
+"bodyFields": [
+"name:String",
+"docType:String",
+"source:String"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/documents/scan",
+"op": "scan",
+"area": "ocr",
+"query": [
+"file"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/documents/upload",
+"op": "uploadDoc",
+"area": "collab",
+"query": [
+"file",
+"name?",
+"docType?"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/expenses",
+"op": "expenses",
+"area": "money"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/expenses",
+"op": "addExpense",
+"area": "money",
+"body": "AddExpense",
+"bodyFields": [
+"label:String",
+"amount:BigDecimal!",
+"category:String",
+"spentOn:LocalDate"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/extras",
+"op": "extras",
+"area": "approval"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/extras",
+"op": "addExtra",
+"area": "approval",
+"body": "ExtraReq",
+"bodyFields": [
+"name:String",
+"reason:String",
+"unit:String",
+"quantity:BigDecimal",
+"unitPrice:BigDecimal",
+"chapter:String"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/hours/bulk",
+"op": "bulk",
+"area": "work"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/hours/parse",
+"op": "parse",
+"area": "work",
+"query": [
+"text?",
+"image?",
+"reference?"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/hours/report",
+"op": "preview",
+"area": "work",
+"query": [
+"from",
+"to"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/hours/report/send",
+"op": "send",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/hours/reports",
+"op": "list",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/margin",
+"op": "margin",
+"area": "money"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/photos",
+"op": "projectPhotos",
+"area": "quote"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/revenue",
+"op": "revenue",
+"area": "money"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/revenue",
+"op": "addRevenue",
+"area": "money",
+"body": "AddRevenue",
+"bodyFields": [
+"amount:BigDecimal!",
+"label:String"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/site-report",
+"op": "list",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/site-report",
+"op": "add",
+"area": "project",
+"body": "NewEntry",
+"bodyFields": [
+"kind:String",
+"body:String"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/sites",
+"op": "list",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/sites",
+"op": "create",
+"area": "project",
+"body": "CreateSite",
+"bodyFields": [
+"name:String!",
+"geoCenterLat:Double",
+"geoCenterLng:Double",
+"geofenceRadiusM:Double",
+"street:String",
+"postalCode:String",
+"municipality:String",
+"country:String",
+"region:String"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/task-message-counts",
+"op": "taskMessageCounts",
+"area": "collab"
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/tasks",
+"op": "list",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/tasks",
+"op": "create",
+"area": "project",
+"body": "CreateTask",
+"bodyFields": [
+"name:String!",
+"description:String",
+"unit:String",
+"quantity:BigDecimal",
+"unitPrice:BigDecimal",
+"currency:String",
+"chapter:String",
+"notes:String",
+"parentTaskId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/tasks/import",
+"op": "importTasks",
+"area": "project",
+"body": "ImportReq",
+"bodyFields": [
+"tasks:NewTask>"
+]
+},
+{
+"method": "DELETE",
+"path": "/projects/{projectId}/tasks/{taskId}",
+"op": "delete",
+"area": "project"
+},
+{
+"method": "PATCH",
+"path": "/projects/{projectId}/tasks/{taskId}",
+"op": "update",
+"area": "project",
+"body": "CreateTask",
+"bodyFields": [
+"name:String!",
+"description:String",
+"unit:String",
+"quantity:BigDecimal",
+"unitPrice:BigDecimal",
+"currency:String",
+"chapter:String",
+"notes:String",
+"parentTaskId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/tasks/{taskId}/complete",
+"op": "complete",
+"area": "project",
+"body": "CompleteReq",
+"bodyFields": [
+"done:boolean"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/tasks/{taskId}/messages",
+"op": "messages",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/tasks/{taskId}/messages",
+"op": "postMessage",
+"area": "collab",
+"body": "MsgReq",
+"bodyFields": [
+"body:String",
+"flag:String",
+"issueCategory:String",
+"parentId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/tasks/{taskId}/messages/{messageId}/resolve",
+"op": "resolveIssue",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/projects/{projectId}/tasks/{taskId}/staff-approval",
+"op": "decideStaffTask",
+"area": "project",
+"body": "StaffApprovalReq",
+"bodyFields": [
+"approved:boolean"
+]
+},
+{
+"method": "GET",
+"path": "/projects/{projectId}/teams",
+"op": "byProject",
+"area": "project"
+},
+{
+"method": "DELETE",
+"path": "/quote-photos/{photoId}",
+"op": "delete",
+"area": "quote"
+},
+{
+"method": "PATCH",
+"path": "/quote-photos/{photoId}",
+"op": "annotate",
+"area": "quote",
+"body": "AnnotateReq",
+"bodyFields": [
+"annotations:Object",
+"caption:String"
+]
+},
+{
+"method": "GET",
+"path": "/quote-photos/{photoId}/file",
+"op": "file",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/quote-photos/{photoId}/link",
+"op": "link",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/quote-photos/{photoId}/measure",
+"op": "measure",
+"area": "quote",
+"body": "MeasureReq",
+"bodyFields": [
+"corners:List<List<Double>>",
+"refA:List<Double>",
+"refB:List<Double>",
+"refMeters:Double"
+]
+},
+{
+"method": "POST",
+"path": "/quote-photos/{photoId}/to-line",
+"op": "toLine",
+"area": "quote",
+"body": "ToLineReq",
+"bodyFields": [
+"description:String",
+"unitPrice:BigDecimal"
+]
+},
+{
+"method": "DELETE",
+"path": "/quotes/{id}",
+"op": "delete",
+"area": "quote"
+},
+{
+"method": "GET",
+"path": "/quotes/{id}",
+"op": "get",
+"area": "quote"
+},
+{
+"method": "PATCH",
+"path": "/quotes/{id}",
+"op": "update",
+"area": "quote",
+"body": "UpdateQuote",
+"bodyFields": [
+"title:String",
+"clientOrgId:UUID",
+"vatRegime:String",
+"discountPct:BigDecimal",
+"validUntil:LocalDate",
+"revisionClause:Boolean",
+"terms:String",
+"lines:List<Map<String, Object>>",
+"currency:String",
+"intro:String",
+"notes:String",
+"startDate:LocalDate",
+"startText:String",
+"durationDays:Integer",
+"crewSize:Integer",
+"siteCountry:String siteName, siteAddress, sitePostalCode, siteCity,",
+"clientKind:String scopeSummary, conditions, paymentTerms,",
+"showCostSplit:Boolean",
+"needsScaffoldPermit:Boolean needsCiaw, needsLimosa, needsA1, needsPermit, needsSafetyPlan,",
+"complianceNote:String",
+"teamId:UUID",
+"plannedStart:LocalDate",
+"status:String"
+]
+},
+{
+"method": "GET",
+"path": "/quotes/{id}/actuals",
+"op": "actuals",
+"area": "quote"
+},
+{
+"method": "GET",
+"path": "/quotes/{id}/pdf",
+"op": "pdf",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/quotes/{id}/revision",
+"op": "revise",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/quotes/{id}/send",
+"op": "send",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/quotes/{id}/to-project",
+"op": "toProject",
+"area": "quote"
+},
+{
+"method": "GET",
+"path": "/quotes/{quoteId}/photos",
+"op": "list",
+"area": "quote"
+},
+{
+"method": "POST",
+"path": "/quotes/{quoteId}/photos",
+"op": "upload",
+"area": "quote",
+"query": [
+"file",
+"caption?",
+"lineId?"
+]
+},
+{
+"method": "GET",
+"path": "/reports/options",
+"op": "options",
+"area": "report"
+},
+{
+"method": "GET",
+"path": "/reports/work",
+"op": "work",
+"area": "report",
+"query": [
+"scope?",
+"id?",
+"audience?"
+]
+},
+{
+"method": "GET",
+"path": "/reports/worker-costs",
+"op": "workerCosts",
+"area": "report",
+"query": [
+"month?"
+]
+},
+{
+"method": "POST",
+"path": "/scan",
+"op": "scan",
+"area": "ocr",
+"query": [
+"file"
+]
+},
+{
+"method": "POST",
+"path": "/scan/project-intake",
+"op": "intake",
+"area": "ocr",
+"body": "IntakeRequest",
+"bodyFields": [
+"ownerOrgId:UUID",
+"clientOrgId:UUID",
+"createClient:boolean",
+"clientCountry:String clientName, clientVat, clientAddress, clientCity, clientPostalCode,",
+"countryCode:String projectName, description,",
+"budget:BigDecimal",
+"areaM2:BigDecimal",
+"siteName:String siteStreet, siteCity, sitePostal,",
+"siteRegion:String",
+"startDate:String",
+"endDate:String",
+"teamId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/search",
+"op": "search",
+"area": "search",
+"query": [
+"q"
+]
+},
+{
+"method": "DELETE",
+"path": "/site-report/{entryId}",
+"op": "delete",
+"area": "project"
+},
+{
+"method": "PATCH",
+"path": "/site-report/{entryId}",
+"op": "patch",
+"area": "project",
+"body": "PatchEntry",
+"bodyFields": [
+"checked:Boolean",
+"body:String"
+]
+},
+{
+"method": "GET",
+"path": "/site-report/{entryId}/photo",
+"op": "viewPhoto",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/site-report/{entryId}/photo",
+"op": "photo",
+"area": "project",
+"query": [
+"file"
+]
+},
+{
+"method": "POST",
+"path": "/site-report/{entryId}/to-task",
+"op": "toTask",
+"area": "project"
+},
+{
+"method": "GET",
+"path": "/sites",
+"op": "mine",
+"area": "project"
+},
+{
+"method": "DELETE",
+"path": "/sites/{siteId}",
+"op": "delete",
+"area": "project"
+},
+{
+"method": "PATCH",
+"path": "/sites/{siteId}",
+"op": "update",
+"area": "project",
+"body": "CreateSite",
+"bodyFields": [
+"name:String!",
+"geoCenterLat:Double",
+"geoCenterLng:Double",
+"geofenceRadiusM:Double",
+"street:String",
+"postalCode:String",
+"municipality:String",
+"country:String",
+"region:String"
+]
+},
+{
+"method": "POST",
+"path": "/task-messages/{messageId}/photo",
+"op": "uploadPhoto",
+"area": "collab",
+"query": [
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/task-photos/{messageId}",
+"op": "photo",
+"area": "collab"
+},
+{
+"method": "POST",
+"path": "/teams",
+"op": "create",
+"area": "project",
+"body": "CreateTeam",
+"bodyFields": [
+"projectId:UUID!",
+"siteId:UUID",
+"name:String!"
+]
+},
+{
+"method": "DELETE",
+"path": "/teams/{teamId}",
+"op": "delete",
+"area": "project"
+},
+{
+"method": "PATCH",
+"path": "/teams/{teamId}",
+"op": "update",
+"area": "project",
+"body": "UpdateTeam",
+"bodyFields": [
+"name:String",
+"siteId:UUID"
+]
+},
+{
+"method": "PATCH",
+"path": "/teams/{teamId}/assign-project",
+"op": "assignProject",
+"area": "project",
+"body": "AssignProject",
+"bodyFields": [
+"projectId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/teams/{teamId}/members",
+"op": "members",
+"area": "project"
+},
+{
+"method": "POST",
+"path": "/teams/{teamId}/members",
+"op": "addMember",
+"area": "project",
+"body": "AddMember",
+"bodyFields": [
+"userId:UUID!",
+"role:TeamRole"
+]
+},
+{
+"method": "DELETE",
+"path": "/teams/{teamId}/members/{userId}",
+"op": "removeMember",
+"area": "project"
+},
+{
+"method": "DELETE",
+"path": "/tools/{id}",
+"op": "deleteTool",
+"area": "fleet"
+},
+{
+"method": "PATCH",
+"path": "/tools/{id}",
+"op": "updateTool",
+"area": "fleet",
+"body": "CreateTool",
+"bodyFields": [
+"name:String",
+"identifier:String",
+"assignedTeamId:UUID",
+"conditionState:String",
+"notes:String",
+"defects:String"
+]
+},
+{
+"method": "PATCH",
+"path": "/tools/{id}/assign",
+"op": "assignTool",
+"area": "fleet",
+"body": "Assign",
+"bodyFields": [
+"teamId:UUID",
+"workerId:UUID"
+]
+},
+{
+"method": "PATCH",
+"path": "/tools/{id}/assign-worker",
+"op": "assignToolWorker",
+"area": "fleet",
+"body": "Assign",
+"bodyFields": [
+"teamId:UUID",
+"workerId:UUID"
+]
+},
+{
+"method": "GET",
+"path": "/tools/{id}/photo",
+"op": "toolPhoto",
+"area": "fleet"
+},
+{
+"method": "POST",
+"path": "/tools/{id}/photo",
+"op": "uploadToolPhoto",
+"area": "fleet",
+"query": [
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/tools/{id}/qr.png",
+"op": "toolQr",
+"area": "fleet",
+"query": [
+"size?"
+]
+},
+{
+"method": "PATCH",
+"path": "/tools/{id}/tracker",
+"op": "toolTracker",
+"area": "fleet",
+"body": "TrackerReq",
+"bodyFields": [
+"trackerType:String",
+"trackerProvider:String",
+"trackerDeviceId:String",
+"trackerLink:String"
+]
+},
+{
+"method": "GET",
+"path": "/training/sales-opportunities",
+"op": "status",
+"area": "training"
+},
+{
+"method": "POST",
+"path": "/training/sales-opportunities/check",
+"op": "check",
+"area": "training",
+"body": "CheckAnswerRequest",
+"bodyFields": [
+"questionId:String!",
+"answerId:String!"
+]
+},
+{
+"method": "POST",
+"path": "/training/sales-opportunities/complete",
+"op": "complete",
+"area": "training",
+"body": "CompleteRequest",
+"bodyFields": [
+"answers:Map<String, String>!"
+]
+},
+{
+"method": "GET",
+"path": "/usage/summary",
+"op": "summary",
+"area": "usage",
+"query": [
+"month?"
+]
+},
+{
+"method": "GET",
+"path": "/vat/check",
+"op": "check",
+"area": "vat",
+"query": [
+"country",
+"number"
+]
+},
+{
+"method": "DELETE",
+"path": "/vehicles/{id}",
+"op": "deleteVehicle",
+"area": "fleet"
+},
+{
+"method": "PATCH",
+"path": "/vehicles/{id}",
+"op": "updateVehicle",
+"area": "fleet",
+"body": "CreateVehicle",
+"bodyFields": [
+"plate:String",
+"make:String",
+"model:String",
+"fuelType:String",
+"consumptionLPer100:BigDecimal",
+"assignedTeamId:UUID",
+"odometerKm:Integer",
+"keysCount:Integer",
+"notes:String",
+"defects:String",
+"monthlyFixedCost:BigDecimal"
+]
+},
+{
+"method": "PATCH",
+"path": "/vehicles/{id}/assign",
+"op": "assignVehicle",
+"area": "fleet",
+"body": "Assign",
+"bodyFields": [
+"teamId:UUID",
+"workerId:UUID"
+]
+},
+{
+"method": "PATCH",
+"path": "/vehicles/{id}/assign-worker",
+"op": "assignVehicleWorker",
+"area": "fleet",
+"body": "Assign",
+"bodyFields": [
+"teamId:UUID",
+"workerId:UUID"
+]
+},
+{
+"method": "PATCH",
+"path": "/vehicles/{id}/lez-data",
+"op": "lezData",
+"area": "fleet",
+"body": "LezData",
+"bodyFields": [
+"plateCountry:String",
+"euroNorm:String",
+"vehicleCategory:String",
+"firstRegistrationDate:LocalDate",
+"vin:String"
+]
+},
+{
+"method": "POST",
+"path": "/vehicles/{id}/lez/registered",
+"op": "markRegistered",
+"area": "fleet",
+"body": "MarkRegistered",
+"bodyFields": [
+"zone:String",
+"registeredAt:LocalDate",
+"validUntil:LocalDate",
+"reference:String"
+]
+},
+{
+"method": "GET",
+"path": "/vehicles/{id}/photo",
+"op": "vehiclePhoto",
+"area": "fleet"
+},
+{
+"method": "POST",
+"path": "/vehicles/{id}/photo",
+"op": "uploadVehiclePhoto",
+"area": "fleet",
+"query": [
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/vehicles/{id}/qr.png",
+"op": "vehicleQr",
+"area": "fleet",
+"query": [
+"size?"
+]
+},
+{
+"method": "PATCH",
+"path": "/vehicles/{id}/tracker",
+"op": "vehicleTracker",
+"area": "fleet",
+"body": "TrackerReq",
+"bodyFields": [
+"trackerType:String",
+"trackerProvider:String",
+"trackerDeviceId:String",
+"trackerLink:String"
+]
+},
+{
+"method": "GET",
+"path": "/weather/forecast",
+"op": "forecast",
+"area": "weather",
+"query": [
+"lat",
+"lng",
+"days?"
+]
+},
+{
+"method": "POST",
+"path": "/weather/run-alerts",
+"op": "run",
+"area": "weather"
+},
+{
+"method": "GET",
+"path": "/work-sessions",
+"op": "forProject",
+"area": "work",
+"query": [
+"projectId"
+]
+},
+{
+"method": "GET",
+"path": "/work-sessions/all",
+"op": "all",
+"area": "work"
+},
+{
+"method": "POST",
+"path": "/work-sessions/approve-bulk",
+"op": "approveBulk",
+"area": "work",
+"body": "BulkIds",
+"bodyFields": [
+"ids:List<UUID>"
+]
+},
+{
+"method": "POST",
+"path": "/work-sessions/clock-in",
+"op": "clockIn",
+"area": "work",
+"body": "ClockIn",
+"bodyFields": [
+"projectId:UUID!",
+"teamId:UUID",
+"siteId:UUID",
+"taskId:UUID",
+"lat:Double",
+"lng:Double"
+]
+},
+{
+"method": "POST",
+"path": "/work-sessions/manual",
+"op": "manual",
+"area": "work",
+"body": "ManualEntry",
+"bodyFields": [
+"projectId:UUID!",
+"teamId:UUID",
+"workerUserId:UUID!",
+"date:LocalDate",
+"endDate:LocalDate",
+"startLocal:LocalTime",
+"endLocal:LocalTime",
+"timezone:String",
+"startTime:Instant",
+"endTime:Instant",
+"breakMinutes:Integer",
+"notes:String",
+"breakStartLocal:LocalTime",
+"breakEndLocal:LocalTime"
+]
+},
+{
+"method": "GET",
+"path": "/work-sessions/mine",
+"op": "mine",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/work-sessions/pending-by-team",
+"op": "pendingByTeam",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/work-sessions/pending-count",
+"op": "pendingCount",
+"area": "work"
+},
+{
+"method": "PATCH",
+"path": "/work-sessions/{id}",
+"op": "correct",
+"area": "work",
+"body": "CorrectionReq",
+"bodyFields": [
+"date:LocalDate",
+"endDate:LocalDate",
+"startLocal:LocalTime",
+"endLocal:LocalTime",
+"breakMinutes:Integer",
+"breakStartLocal:LocalTime",
+"breakEndLocal:LocalTime",
+"clearBreakWindow:Boolean",
+"reason:String"
+]
+},
+{
+"method": "POST",
+"path": "/work-sessions/{id}/approve",
+"op": "approve",
+"area": "work"
+},
+{
+"method": "PATCH",
+"path": "/work-sessions/{id}/break",
+"op": "setBreak",
+"area": "work",
+"body": "BreakReq",
+"bodyFields": [
+"breakMinutes:Integer"
+]
+},
+{
+"method": "POST",
+"path": "/work-sessions/{id}/clock-out",
+"op": "clockOut",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/work-sessions/{id}/edits",
+"op": "edits",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/work-sessions/{id}/photo/{which}",
+"op": "view",
+"area": "work"
+},
+{
+"method": "POST",
+"path": "/work-sessions/{id}/reject",
+"op": "reject",
+"area": "work"
+},
+{
+"method": "POST",
+"path": "/work-sessions/{id}/submit",
+"op": "submit",
+"area": "work"
+},
+{
+"method": "GET",
+"path": "/workers/match",
+"op": "match",
+"area": "workerprofile",
+"query": [
+"pesel?",
+"nationalNumber?"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/contract",
+"op": "contract",
+"area": "workerprofile"
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/contract/generate",
+"op": "generate",
+"area": "contract",
+"body": "GenReq",
+"bodyFields": [
+"templateId:UUID"
+]
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/contract/scan",
+"op": "scanContract",
+"area": "workerprofile",
+"query": [
+"file"
+]
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/contract/send",
+"op": "send",
+"area": "contract",
+"body": "SendReq",
+"bodyFields": [
+"templateId:UUID",
+"toEmail:String",
+"subject:String",
+"message:String"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/cost-items",
+"op": "list",
+"area": "workerprofile"
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/cost-items",
+"op": "add",
+"area": "workerprofile",
+"body": "CostItemReq",
+"bodyFields": [
+"label:String",
+"category:String",
+"amount:BigDecimal",
+"period:String"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/documents",
+"op": "list",
+"area": "document"
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/documents",
+"op": "create",
+"area": "document",
+"body": "CreateDoc",
+"bodyFields": [
+"docType:String",
+"documentNumber:String",
+"issuingCountry:String",
+"expiryDate:LocalDate",
+"fileUrl:String",
+"fileName:String"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/documents/bundle.zip",
+"op": "bundle",
+"area": "document"
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/documents/scan",
+"op": "scan",
+"area": "ocr",
+"query": [
+"file",
+"file_back?"
+]
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/documents/send",
+"op": "sendBundle",
+"area": "document"
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/documents/upload",
+"op": "upload",
+"area": "document",
+"query": [
+"file",
+"docType?",
+"documentNumber?",
+"issuingCountry?",
+"expiryDate?"
+]
+},
+{
+"method": "DELETE",
+"path": "/workers/{workerId}/documents/{docId}",
+"op": "delete",
+"area": "document"
+},
+{
+"method": "PATCH",
+"path": "/workers/{workerId}/documents/{docId}",
+"op": "update",
+"area": "document",
+"body": "CreateDoc",
+"bodyFields": [
+"docType:String",
+"documentNumber:String",
+"issuingCountry:String",
+"expiryDate:LocalDate",
+"fileUrl:String",
+"fileName:String"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/documents/{docId}/file",
+"op": "file",
+"area": "document"
+},
+{
+"method": "POST",
+"path": "/workers/{workerId}/documents/{docId}/file",
+"op": "attachFile",
+"area": "document",
+"query": [
+"file"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/documents/{docId}/qr.png",
+"op": "qr",
+"area": "document"
+},
+{
+"method": "PATCH",
+"path": "/workers/{workerId}/identity",
+"op": "setIdentity",
+"area": "workerprofile",
+"body": "IdentityReq",
+"bodyFields": [
+"nationality:String",
+"nationalNumber:String",
+"pesel:String",
+"vatNumber:String",
+"birthDate:String",
+"workCountries:String",
+"homeAddress:String",
+"companyName:String",
+"homeCountry:String",
+"homeStreet:String",
+"homeNumber:String",
+"homeBus:String",
+"homePostal:String",
+"homeCity:String",
+"gender:String"
+]
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/profile",
+"op": "profile",
+"area": "workerprofile"
+},
+{
+"method": "GET",
+"path": "/workers/{workerId}/profile-summary",
+"op": "summary",
+"area": "workerprofile"
+},
+{
+"method": "PATCH",
+"path": "/workers/{workerId}/trade",
+"op": "setTrade",
+"area": "workerprofile",
+"body": "TradeReq",
+"bodyFields": [
+"trade:String"
+]
+},
+{
+"method": "PATCH",
+"path": "/workers/{workerId}/wage",
+"op": "setWage",
+"area": "workerprofile",
+"body": "WageReq",
+"bodyFields": [
+"wageType:String",
+"wageAmount:BigDecimal",
+"wageCurrency:String",
+"contractType:String",
+"contractStartDate:LocalDate",
+"contractEndDate:LocalDate",
+"contractSignStatus:String",
+"contractSignLink:String"
+]
+}
+]

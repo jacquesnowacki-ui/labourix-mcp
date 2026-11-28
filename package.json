@@ -4,10 +4,11 @@
   "description": "Labourix remote MCP server for Claude and ChatGPT",
   "main": "dist/server.js",
   "scripts": {
-    "build": "tsc -p .",
+    "build": "tsc -p . && cp src/routes.json dist/routes.json",
     "start": "node dist/server.js",
     "dev": "tsc -p . && node --env-file=.env dist/server.js",
-    "typecheck": "tsc -p . --noEmit"
+    "typecheck": "tsc -p . --noEmit",
+    "routes": "python3 scripts/extract-routes.py ../labourix-api > src/routes.json"
   },
   "license": "UNLICENSED",
   "dependencies": {

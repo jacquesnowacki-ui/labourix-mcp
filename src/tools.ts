@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { api, LabourixError, Query } from "./labourix.js";
 import { registerWriteTools } from "./writeTools.js";
+import { registerApiTools } from "./apiTools.js";
 
 /** Fields that never leave Labourix through a chat client (GDPR data minimisation). */
 const REDACTED_KEY = /(passport|nationalnumber|national_number|rijksregister|pesel|ssn|insz|iban|bic|password|secret|token|birth|dateofbirth|dob)/i;
@@ -182,6 +183,7 @@ export function buildServer(grantId: string): McpServer {
       instructions:
         "Labourix: construction operations and Belgian posted-worker compliance (LIMOSA/A1). " +
         "All data belongs to the user's own company; never guess IDs — list first. " +
+        "For anything without a dedicated tool, use find_labourix_actions, then labourix_read or labourix_write. " +
         "prepare_limosa_declaration prepares data only; filing on limosa.be stays outside the chat. " +
         "Tools that change data first return a preview: show it to the user and call again with confirm=true only after they agree.",
     },
@@ -197,5 +199,6 @@ export function buildServer(grantId: string): McpServer {
     );
   }
   registerWriteTools(server, grantId);
+  registerApiTools(server, grantId);
   return server;
 }

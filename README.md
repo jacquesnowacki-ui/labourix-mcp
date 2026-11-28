@@ -30,6 +30,11 @@ Requires the API-side changes in [docs/API_CHANGES.md](docs/API_CHANGES.md).
 
 Write tools (preview first; nothing changes without `confirm=true`): `create_project` (with first site,
 address geocoded by the API, `requestId` for idempotent retries), `update_project`, `update_site`, `assign_crew`.
+Full coverage: `find_labourix_actions` searches a catalogue of ~370 API actions (`src/routes.json`,
+regenerate with `npm run routes`), `labourix_read` calls any GET, `labourix_write` any POST/PUT/PATCH/DELETE
+(preview + `confirm=true`). Excluded: org migration/consolidation/deletion, retention, password routes.
+`create_worker` adds workers (generated login when no e-mail).
+
 Input checks: end date ≥ start date, postal code per country, amounts > 0 — the API enforces the same.
 
 Read tools carry `readOnlyHint`. Responses are capped (50 items / 60k chars) and fields such as passport,
