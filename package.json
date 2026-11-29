@@ -8,7 +8,8 @@
     "start": "node dist/server.js",
     "dev": "tsc -p . && node --env-file=.env dist/server.js",
     "typecheck": "tsc -p . --noEmit",
-    "routes": "python3 scripts/extract-routes.py ../labourix-api > src/routes.json"
+    "routes": "python3 scripts/extract-routes.py ../labourix-api > src/routes.json",
+    "test": "npm run -s build && node --test test/*.test.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

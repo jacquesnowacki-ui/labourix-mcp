@@ -112,14 +112,6 @@ const READ_TOOLS: ToolDef[] = [
     path: (a) => (a.scope === "all" ? "/work-sessions/all" : "/work-sessions/pending-by-team"),
   },
   {
-    name: "check_limosa_compliance",
-    title: "LIMOSA compliance check",
-    description: "LIMOSA/A1 audit for a project: which posted workers are missing or have expiring declarations or documents. Use before a start date on a Belgian site.",
-    input: { projectId: uuid },
-    path: () => "/limosa/audit",
-    query: (a) => ({ projectId: a.projectId }),
-  },
-  {
     name: "prepare_limosa_declaration",
     title: "Prepare LIMOSA declaration",
     description: "Prepared LIMOSA declaration data for one worker on one project (field mapping for limosa.be). Does NOT submit anything to the Belgian authorities.",
@@ -207,6 +199,51 @@ export function buildServer(grantId: string): McpServer {
       },
     );
   }
+  server.registerTool(
+    "check_limosa_compliance",
+    {
+      title: "LIMOSA compliance check",
+      description:
+        "Per worker on all crews of a project (assigned or planned in the next 60 days): is LIMOSA required, is the declaration data complete, " +
+        "what is missing, and the A1 status (missing/expired = blocking, expiring during the posting = warning). Use before a start date on a Belgian site.",
+      inputSchema: { projectId: uuid },
+      annotations: { title: "LIMOSA compliance check", ...READ },
+    },
+    async ({ projectId }) => {
+      try {
+        const batch = (await api(grantId, "GET", "/limosa/batch", { projectId })) as {
+          workers?: { workerUserId: string; name: string; required?: boolean; complete?: boolean; missing?: string[]; reason?: string;
+            window?: number; a1?: { status?: string; blocking?: boolean; expiryDate?: string; warning?: string }; warnings?: string[]; alreadyDeclared?: boolean }[];
+        };
+        const workers = Array.isArray(batch.workers) ? batch.workers : [];
+        const rows = workers.map((w) => ({
+          workerUserId: w.workerUserId,
+          name: w.name,
+          required: w.required !== false,
+          complete: w.complete === true,
+          missing: w.missing ?? [],
+          a1: w.a1 ?? null,
+          warnings: w.warnings ?? [],
+          window: w.window,
+          alreadyDeclared: w.alreadyDeclared === true,
+          reason: w.reason,
+        }));
+        const required = rows.filter((r) => r.required);
+        const blocking = required.filter((r) => !r.complete);
+        return asResult({
+          projectId,
+          verdict: workers.length === 0 ? "NO_WORKERS_ON_PROJECT"
+            : required.length === 0 ? "NO_POSTED_WORKERS"
+            : blocking.length > 0 ? "NOT_READY" : required.some((r) => r.warnings.length) ? "READY_WITH_WARNINGS" : "READY",
+          summary: { workers: rows.length, postingRequired: required.length, incomplete: blocking.length,
+            a1Blocking: required.filter((r) => r.a1?.blocking).length, withWarnings: required.filter((r) => r.warnings.length).length },
+          workers: rows,
+        });
+      } catch (e) {
+        return asError(e);
+      }
+    },
+  );
   registerWriteTools(server, grantId);
   registerApiTools(server, grantId);
   return server;
