@@ -9,7 +9,7 @@ const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
-app.get("/health", (_req, res) => res.json({ ok: true, store: store.describe() }));
+app.get("/health", (_req, res) => res.json({ ok: true, store: store.describe(), api: config.apiUrl }));
 app.use(oauthRouter());
 
 // Stateless Streamable HTTP: one server per request, bound to the caller's Labourix grant.
@@ -35,5 +35,5 @@ app.post("/mcp", express.json({ limit: "1mb" }), async (req, res) => {
 app.all("/mcp", (_req, res) => res.status(405).set("allow", "POST").end());
 
 initStore()
-  .then((kind) => app.listen(config.port, () => console.log(`labourix-mcp listening on :${config.port} (${config.publicUrl}), store=${kind}`)))
+  .then((kind) => app.listen(config.port, () => console.log(`labourix-mcp listening on :${config.port} (${config.publicUrl}) -> API ${config.apiUrl}, store=${kind}`)))
   .catch((e) => { console.error("Store initialisation failed", e); process.exit(1); });
